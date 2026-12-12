@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, LockKeyhole } from 'lucide-react'
 import { IdentityFields, InterestFields } from '../components/ProfileFields.tsx'
 import { Brand, Eyebrow, ProgressLine } from '../components/ui.tsx'
 import { GoalPicker } from '../components/WeeklyGoal.tsx'
+import { art } from '../lib/art.ts'
 import { useApp } from '../state/AppState.tsx'
 
 export function Welcome() {
@@ -35,7 +36,7 @@ export function Welcome() {
       </header>
       <div className="welcome-layout panel">
         <div className="welcome-cover">
-          <img src={`/images/plans/${step === 0 ? 'upper' : step === 1 ? 'full' : 'general'}.webp`} alt="" />
+          <img src={art.plan(step === 0 ? 'upper' : step === 1 ? 'full' : 'general')} alt="" />
           <div>
             <Eyebrow>GYM AI</Eyebrow>
             <p>

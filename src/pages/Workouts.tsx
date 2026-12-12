@@ -31,13 +31,14 @@ import { byId, targetLabel } from '../data/exercises.ts'
 import type { Workout } from '../data/types.ts'
 import { sum } from '../lib/activity.ts'
 import { useToday } from '../lib/hooks.ts'
+import { art } from '../lib/art.ts'
 import { useApp } from '../state/AppState.tsx'
 
 function PlanCard({ workout }: { workout: Workout }) {
   const count = workout.exercises.length
   return (
     <Link className="plan-card panel" to={`/workouts/${workout.id}`}>
-      <img src={`/images/plans/${workout.cover}.webp`} alt="" />
+      <img src={art.plan(workout.cover)} alt="" />
       <span className="plan-level">
         <LevelIcon level={workout.level} />
         {workout.level}

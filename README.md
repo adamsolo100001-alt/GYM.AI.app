@@ -20,6 +20,16 @@ npm run preview
 
 Deploy the contents of `dist/` at the site root over HTTPS. Configure the host to serve `index.html` for non-file routes, including deep links such as `/exercises/squat`. The Vite dev and preview servers already handle this. Fonts and artwork are served locally.
 
+## GitHub Pages
+
+`npm run build:pages` type-checks the app and generates the static files in `docs/`. This build uses relative URLs and hash routes (`#/exercises/squat`), so refreshing a link works without server rewrites. The default Vite build and dev server still use normal routes. Do not edit `docs/assets/` or `docs/images/` directly; the build replaces those directories and keeps `docs/exercise-art.md`.
+
+1. Commit the generated `docs/` files on the publishing branch along with any source changes.
+2. In **Settings → Pages → Build and deployment**, select **Deploy from a branch**, the branch containing this build and **/docs**, then **Save**. Choose the branch with `docs/index.html`, not just the artwork notes.
+3. After the Pages deployment succeeds, use the HTTPS URL shown by GitHub. For this repository the default address is `https://adamsolo100001-alt.github.io/GYM.AI.app/`.
+
+For updates, rebuild and push the changed files to the selected branch. If switching the publishing branch, make sure it contains the same `docs/` build first.
+
 ## Use the app
 
 - **Home** opens after the splash. The avatar menu → **Set up profile** starts optional onboarding. Choose a display name, avatar, experience, interests and weekly goal. You can also train without setting up a profile.
@@ -42,6 +52,7 @@ Deploy the contents of `dist/` at the site root over HTTPS. Configure the host t
 ```sh
 npm test                          # Node unit tests, including data integrity and timer logic
 npm run build                     # type-check source and tests, then bundle
+npm run build:pages               # refresh the branch deployment and Pages browser fixtures
 npx playwright install chromium   # once, on a machine with browser download access
 npm run test:e2e                  # use an existing dev server or start one for the suite
 ```

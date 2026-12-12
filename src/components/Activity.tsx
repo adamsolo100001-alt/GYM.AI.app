@@ -4,6 +4,7 @@ import type { LogEntry } from '../data/types.ts'
 import { sum, trainingStreak, weeklyStats } from '../lib/activity.ts'
 import { duration, formatDay, weekdayLabels } from '../lib/dates.ts'
 import { useToday } from '../lib/hooks.ts'
+import { art } from '../lib/art.ts'
 import { useApp } from '../state/AppState.tsx'
 
 export function ActivityList({ entries }: { entries: LogEntry[] }) {
@@ -11,7 +12,7 @@ export function ActivityList({ entries }: { entries: LogEntry[] }) {
     <div className="activity-list">
       {entries.map((log) => (
         <Link className="activity-row row-link" to={`/progress/${log.id}`} key={log.id}>
-          <img src={`/images/plans/${log.workout.cover}.webp`} alt="" width="76" height="54" />
+          <img src={art.plan(log.workout.cover)} alt="" width="76" height="54" />
           <div className="row-copy">
             <h3>{log.workout.name}</h3>
             <span>

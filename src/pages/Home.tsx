@@ -18,6 +18,7 @@ import { WorkoutHero } from '../components/WorkoutHero.tsx'
 import { allWorkouts, plans, recommended, suggestedPlan } from '../data/workouts.ts'
 import { formatDay } from '../lib/dates.ts'
 import { useToday } from '../lib/hooks.ts'
+import { art } from '../lib/art.ts'
 import { useApp } from '../state/AppState.tsx'
 
 const quickLinks = [
@@ -43,7 +44,7 @@ export function Home() {
     <div className="home">
       <div className="home-greeting">
         <h1>
-          Hello, {name} <img className="wave" src="/wave.webp" alt="" width="36" height="36" />
+          Hello, {name} <img className="wave" src={art.wave} alt="" width="36" height="36" />
         </h1>
         <time dateTime={today}>
           <CalendarDays size={18} />

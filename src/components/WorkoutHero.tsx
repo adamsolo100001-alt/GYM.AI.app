@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Clock3, Dumbbell, Play } from 'lucide-react'
 import type { Workout } from '../data/types.ts'
 import { durationMinutes } from '../data/workouts.ts'
 import { createSession, resume } from '../lib/session.ts'
+import { art } from '../lib/art.ts'
 import { useApp } from '../state/AppState.tsx'
 import { Dialog, Eyebrow, LevelIcon } from './ui.tsx'
 
@@ -104,7 +105,7 @@ export function WorkoutHero({
     >
       <img
         className="hero-photo"
-        src={`/images/plans/${workout.cover}.webp`}
+        src={art.plan(workout.cover)}
         fetchPriority="high"
         alt=""
         key={workout.cover}

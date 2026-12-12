@@ -256,7 +256,14 @@ export function Shell() {
   usePageNavigation()
   return (
     <>
-      <a className="skip-link" href="#main">
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault()
+          document.getElementById('main')?.focus()
+        }}
+      >
         Skip to content
       </a>
       <header className="app-header">
@@ -285,7 +292,7 @@ export function Shell() {
           <ArrowRight size={16} />
         </Link>
       )}
-      <main className="container main-content page-enter" key={pathname} id="main">
+      <main className="container main-content page-enter" key={pathname} id="main" tabIndex={-1}>
         <Outlet />
       </main>
       <nav aria-label="Mobile" className="mobile-nav">
