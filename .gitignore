@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.local
+*.tsbuildinfo
+.DS_Store
+.env*
+
+# Standalone local preview export
+/GYM-AI.html
