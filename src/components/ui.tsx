@@ -5,11 +5,12 @@ import { ArrowLeft, ArrowRight, Check, ChevronDown, Dumbbell, Search, X } from '
 import type { LucideIcon } from 'lucide-react'
 import type { Cover, Exercise, Level } from '../data/types.ts'
 import { levels } from '../data/types.ts'
+import { art } from '../lib/art.ts'
 
 export function Brand() {
   return (
     <Link to="/" className="brand" aria-label="GYM AI home">
-      <img src="/mark.svg" width="48" height="42" alt="" />
+      <img src={art.mark} width="48" height="42" alt="" />
       <span>
         GYM <b>AI</b>
       </span>
@@ -18,7 +19,7 @@ export function Brand() {
 }
 
 export function Avatar({ avatar }: { avatar: Cover }) {
-  return <img className="avatar" src={`/images/avatars/${avatar}.webp`} alt="" width="40" height="40" />
+  return <img className="avatar" src={art.avatar(avatar)} alt="" width="40" height="40" />
 }
 
 export function Back({ to, label }: { to: string; label: string }) {
@@ -150,7 +151,7 @@ export function ExerciseArt({ exercise, priority = false }: { exercise: Exercise
   return (
     <img
       className="exercise-art"
-      src={`/images/exercises/${exercise.id}.webp`}
+      src={art.exercise(exercise.id)}
       alt={`${exercise.name} illustration`}
       width="660"
       height="350"

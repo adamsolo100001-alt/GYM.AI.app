@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Route, Routes } from 'react-router'
+import { BrowserRouter, HashRouter, Route, Routes } from 'react-router'
 import { AppState } from './state/AppState.tsx'
 import { Shell } from './components/Shell.tsx'
 import { NotFound } from './components/ui.tsx'
@@ -22,9 +22,12 @@ import './styles/session.css'
 import './styles/progress.css'
 import './styles/profile.css'
 
+// Pages has no server-side routing fallback for links or reloads.
+const Router = import.meta.env.MODE === 'pages' ? HashRouter : BrowserRouter
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter useTransitions={false}>
+    <Router useTransitions={false}>
       <AppState>
         <Routes>
           <Route path="welcome" element={<Welcome />} />
@@ -46,7 +49,7 @@ createRoot(document.getElementById('root')!).render(
           </Route>
         </Routes>
       </AppState>
-    </BrowserRouter>
+    </Router>
   </StrictMode>,
 )
 

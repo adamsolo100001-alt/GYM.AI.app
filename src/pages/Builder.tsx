@@ -9,6 +9,7 @@ import { covers, levels } from '../data/types.ts'
 import type { Cover, Level, Prescription, Workout } from '../data/types.ts'
 import { coverFor, durationMinutes, plans } from '../data/workouts.ts'
 import { findExercises } from '../lib/library.ts'
+import { art } from '../lib/art.ts'
 import { useApp } from '../state/AppState.tsx'
 
 function Picker({
@@ -281,7 +282,7 @@ export function Builder() {
                   aria-label={`Use ${id} cover`}
                   aria-pressed={draft.cover === id}
                 >
-                  <img src={`/images/plans/${id}.webp`} alt="" />
+                  <img src={art.plan(id)} alt="" />
                 </button>
               ))}
             </div>
